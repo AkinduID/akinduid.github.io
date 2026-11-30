@@ -39,11 +39,11 @@ export default function PageShell({
     >
       <div className={`mx-auto w-full ${PAGE_WIDTHS[width]}`}>
         {hasHeader && (
-          <header className="mb-10 text-center">
-            {eyebrow && <p className="op-eyebrow mb-2">{eyebrow}</p>}
-            {title && <h1 className="op-title">{title}</h1>}
+          <header className="mb-5 text-center">
+            {/* {eyebrow && <p className="op-eyebrow mb-2">{eyebrow}</p>} */}
+            {/* {title && <h1 className="op-title">{title}</h1>} */}
             {description && (
-              <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[var(--op-muted)]">
+              <p className="mx-auto mt-1 max-w-md text-sm leading-relaxed text-[var(--op-fg-2)]">
                 {description}
               </p>
             )}
