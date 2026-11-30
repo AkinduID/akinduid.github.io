@@ -1,5 +1,6 @@
 import useActiveSection from "../../hooks/useActiveSection"
 import useIsDarkMode from "../../hooks/useIsDarkMode"
+import { Languages, MapPin } from "lucide-react"
 
 import darkPortrait from "../../assets/images/me.jpg"
 import lightPortrait from "../../assets/images/me2.jpg"
@@ -27,7 +28,7 @@ function scrollToSection(id) {
 
 /**
  * TopicsSummary renders the sticky left column of the About page: a compact
- * identity block (avatar, name, one-line bio) above a plain-text table of
+ * identity block (avatar, name, profile details) above a plain-text table of
  * contents. The entry for the section currently in view is highlighted with a
  * dot marker.
  *
@@ -47,10 +48,16 @@ export default function TopicsSummary() {
       />
 
       <p className="mt-3 text-center text-sm font-semibold text-[var(--op-fg)]">Akindu Delgahagoda</p>
-      <p className="mt-1 text-center text-xs leading-5 text-[var(--op-muted)]">
-        An engineer passionate about building intelligent systems, exploring technology, and
-        combining engineering with creativity.
-      </p>
+      <ul aria-label="Profile details" className="mt-2 grid justify-items-center gap-1 text-xs leading-5 text-[var(--op-muted)]">
+        <li className="flex items-center gap-2">
+          <Languages aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+          <span>Sinhala · English</span>
+        </li>
+        <li className="flex items-center gap-2">
+          <MapPin aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+          <span>Sri Lanka</span>
+        </li>
+      </ul>
 
       <div className="op-hairline my-5" />
 
