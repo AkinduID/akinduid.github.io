@@ -98,8 +98,8 @@
     --op-inverse-fg: #0e0e0d;
     --op-status: #4ade80;
     --op-status-ring: rgba(74, 222, 128, 0.15);
-    --op-grid: rgba(170, 170, 170, 0.045);
-    --op-grid-fine: rgba(118, 173, 255, 0.050);
+    --op-grid: rgba(170, 170, 170, 0.037);
+    --op-grid-fine: rgba(118, 173, 255, 0.040);
     --op-grid-fade: rgba(255, 255, 255, 1);
     --op-glow: rgba(56, 189, 248, 0.38);
     --op-glow-soft: rgba(37, 99, 235, 0.30);
