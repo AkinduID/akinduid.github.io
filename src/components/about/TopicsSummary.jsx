@@ -44,6 +44,7 @@ export default function TopicsSummary() {
       <img
         src={portraitSrc}
         alt="Akindu Delgahagoda"
+        loading="lazy"
         className="mx-auto block h-28 w-28 rounded-full border border-[var(--op-border)] object-cover object-center"
       />
 

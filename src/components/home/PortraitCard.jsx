@@ -16,7 +16,7 @@ export default function PortraitCard() {
 
   return (
     <div className="relative inline-block h-[clamp(13rem,16vw,18rem)] w-[clamp(13rem,16vw,18rem)]">
-      <img src={portraitSrc} alt="Akindu Delgahagoda" className="op-avatar" />
+      <img src={portraitSrc} alt="Akindu Delgahagoda" loading="lazy" className="op-avatar" />
     </div>
   )
 }
