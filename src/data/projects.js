@@ -11,12 +11,24 @@ import infraportal from "../assets/images/projects/infraportal.png"
 import fazetrak from "../assets/images/projects/fazetrak.jpg"
 import aspiretrust from "../assets/images/projects/aspiretrust.png"
 import lseg from "../assets/images/projects/lseg.png"
+import floodnex from "../assets/images/projects/floodnex.png"
 
 export const projects = [
   {
+    title: "FloodNex",
+    image: floodnex,
+    date: "Oct 2026 - Ongoing",
+    type: "Personal Learning Project",
+    description:
+      "A web application that uses deep learning on satelite imagery to detect and segment flooded areas.",
+    tags: ["Python", "Image Processing", "Deep Learning", "Computer Vision"],
+    link: "https://github.com/AkinduID/Disaster-Risk-Monitoring-Using-Satellite-Imagery",
+    category: "ai",
+  },
+  {
     title: "JetVIO",
     image: jetvio,
-    date: "Jul 2025 - Ongoing",
+    date: "Jul 2025 - Jun 2026",
     type: "University of Moratuwa | Group Project",
     description:
       "An autonomous UAV featuring a GPU-accelerated Visual-Inertial Navigation System (VINS) powered by an NVIDIA Jetson Orin NX and an Intel RealSense D455 camera, enabling robust localization and navigation in GPS-denied environments.",
@@ -96,7 +108,7 @@ export const projects = [
     type: "SLIoT 2024 | Group Project",
     description:
       "Industrial IoT system for machinery fault detection using acoustic signal analysis via ML. Led ML model deployment on Raspberry Pi and validated fault detection of drill machine prototype.",
-    tags: ["C++", "Python", "Raspberry Pi", "FastAPI"],
+    tags: ["C++", "Python", "Raspberry Pi", "FastAPI", "Machine Learning"],
     link: "https://github.com/AkinduID/MechaPulse",
     category: "iot ai",
   },
