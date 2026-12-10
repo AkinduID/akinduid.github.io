@@ -1,7 +1,7 @@
 import useIsDarkMode from "../../hooks/useIsDarkMode"
 
-import darkPortrait from "../../assets/images/me.jpg"
-import lightPortrait from "../../assets/images/me2.jpg"
+import darkPortrait from "../../assets/images/dp-darkmode.jpeg"
+import lightPortrait from "../../assets/images/dp-lightmode.jpeg"
 
 /**
  * PortraitCard renders the site owner's circular portrait

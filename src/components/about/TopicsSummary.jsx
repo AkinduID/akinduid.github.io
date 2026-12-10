@@ -2,8 +2,8 @@ import useActiveSection from "../../hooks/useActiveSection"
 import useIsDarkMode from "../../hooks/useIsDarkMode"
 import { Languages, MapPin } from "lucide-react"
 
-import darkPortrait from "../../assets/images/me.jpg"
-import lightPortrait from "../../assets/images/me2.jpg"
+import darkPortrait from "../../assets/images/dp-darkmode.jpeg"
+import lightPortrait from "../../assets/images/dp-lightmode.jpeg"
 
 /** Anchor-link entries for jumping to each section of the About page. */
 const TOPIC_LINKS = [
