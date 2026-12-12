@@ -1,13 +1,13 @@
-import { FolderKanban, Home, Images, Toolbox, UserRound } from "lucide-react"
+import { BriefcaseBusiness, FolderKanban, Home, Toolbox, UserRound } from "lucide-react"
 import { NavLink } from "react-router-dom"
 
 /** Primary site navigation links, rendered in both desktop and mobile layouts. */
 const NAV_LINKS = [
   { href: "/", label: "Home", Icon: Home },
   { href: "/about", label: "About", Icon: UserRound },
-  { href: "/toolbox", label: "Toolbox", Icon: Toolbox },
+  { href: "/work", label: "Work", Icon: BriefcaseBusiness },
   { href: "/projects", label: "Projects", Icon: FolderKanban },
-  { href: "/gallery", label: "Gallery", Icon: Images },
+  { href: "/toolbox", label: "Toolbox", Icon: Toolbox },
 ]
 
 /**

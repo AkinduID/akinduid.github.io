@@ -6,7 +6,7 @@ import Home from "./pages/Home"
 import About from "./pages/About"
 import Toolbox from "./pages/Toolbox"
 import Projects from "./pages/Projects"
-import Gallery from "./pages/Gallery"
+import Work from "./pages/Work"
 import NotFound from "./pages/NotFound"
 
 /** Route transition: a quick, subtle cross-fade (opacity only). */
@@ -43,9 +43,9 @@ export default function App() {
               <Route path="/" element={<Home />} />
               <Route path="/home" element={<Navigate to="/" replace />} />
               <Route path="/about" element={<About />} />
+              <Route path="/work" element={<Work />} />
               <Route path="/toolbox" element={<Toolbox />} />
               <Route path="/projects" element={<Projects />} />
-              <Route path="/gallery" element={<Gallery />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </motion.div>

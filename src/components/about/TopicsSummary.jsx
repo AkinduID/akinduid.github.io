@@ -8,10 +8,10 @@ import lightPortrait from "../../assets/images/dp-lightmode.jpeg"
 /** Anchor-link entries for jumping to each section of the About page. */
 const TOPIC_LINKS = [
   { id: "education", label: "Education" },
-  { id: "experience", label: "Experience" },
   { id: "certifications", label: "Certifications" },
   { id: "achievements", label: "Achievements" },
   { id: "volunteering", label: "Volunteering" },
+  { id: "hobbies", label: "Hobbies" },
 ]
 
 /** Section ids in page order, kept at module level so the scroll observer stays stable. */
