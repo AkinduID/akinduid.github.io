@@ -11,6 +11,7 @@ import ieeeSbLogo from "../assets/logos/organizations/IEEE STUDENT B LOGO.png"
 import moraLogo from "../assets/logos/institutes/University_of_Moratuwa_logo.png"
 import sccAuLogo from "../assets/logos/organizations/SCCAU Logo.png"
 import sccScoutLogo from "../assets/logos/organizations/new logo SCCSG.png"
+import mhcLogo from "../assets/logos/organizations/MHC - Color Icon-01.png"
 
 export const educationItems = [
   {
@@ -119,23 +120,26 @@ export const volunteeringSections = [
         details: [
           "Membership Development Committee | Nov 2023 – Nov 2024",
           "IEEE Open Week Volunteer | Feb – Mar 2024",
+          "MoraForesight 1.0 Volunteer | Oct – Nov 2023",
         ],
       },
       {
         logo: uomCseLogo,
         organization: "Department of CSE, UoM",
         details: [
+          "Department Representative, Batch 21 | Jul 2025 - Jun 2026",
           "CSE40 Marketing Committee | Jan – May 2025",
           "Hit The Grounds Marketing Committee | Dec 2024 – Jan 2025",
           "CSE Career Fair 2024 Company Coordination | Dec 2023 – Jan 2024",
         ],
       },
       {
-        logo: moraLogo,
+        logo: mhcLogo,
         organization: "Mora Hiking Club, UoM",
         details: [
-          "Stridian 2025 Media Team | Jul – Sep 2025",
-          "Stridian 2024 Health Team | Jul – Sep 2024",
+          "Stridian 2025 Media Team | Jun – Sep 2025",
+          "Stridian 2024 Health Team | Jun – Sep 2024",
+          "Stridian 2023 Participant | Aug – Sep 2023",
         ],
       },
       {
