@@ -44,7 +44,7 @@ export default function TopicsSummary() {
           src={portraitSrc}
           alt="Akindu Delgahagoda"
           loading="lazy"
-          className="h-16 w-16 rounded-full border border-[var(--op-border)] object-cover object-center md:h-20 md:w-20"
+          className="h-20 w-20 rounded-full border border-[var(--op-border)] object-cover object-center sm:h-24 sm:w-24 md:h-28 md:w-28"
         />
         <div className="mt-2">
           <p className="text-sm font-semibold text-[var(--op-fg)]">Akindu Induwara Delgahagoda</p>

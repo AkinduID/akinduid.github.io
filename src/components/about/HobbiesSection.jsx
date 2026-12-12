@@ -26,13 +26,13 @@ export default function HobbiesSection() {
                 .map((image) => (
                   <figure
                     key={image.src}
-                    className="op-thumb overflow-hidden rounded-xl"
+                    className="op-thumb self-start overflow-hidden rounded-xl"
                   >
                     <img
                       src={image.src}
                       alt={image.alt}
                       loading="lazy"
-                      className="block h-auto w-full"
+                      className="block !h-auto w-full"
                     />
                     <figcaption className="px-3 py-2 text-xs text-[var(--op-fg-2)]">
                       {image.alt}
