@@ -27,10 +27,8 @@ function scrollToSection(id) {
 }
 
 /**
- * TopicsSummary renders the sticky left column of the About page: a compact
- * identity block (avatar, name, profile details) above a plain-text table of
- * contents. The entry for the section currently in view is highlighted with a
- * dot marker.
+ * TopicsSummary shows a compact profile on small screens and the full profile
+ * with section links in the desktop sidebar.
  *
  * @returns {JSX.Element}
  */
@@ -40,42 +38,71 @@ export default function TopicsSummary() {
   const portraitSrc = isDark ? darkPortrait : lightPortrait
 
   return (
-    <nav aria-label="About page sections" className="w-full">
-      <img
-        src={portraitSrc}
-        alt="Akindu Delgahagoda"
-        loading="lazy"
-        className="mx-auto block h-28 w-28 rounded-full border border-[var(--op-border)] object-cover object-center"
-      />
+    <div className="w-full">
+      <div className="flex flex-col items-center text-center lg:hidden">
+        <img
+          src={portraitSrc}
+          alt="Akindu Delgahagoda"
+          loading="lazy"
+          className="h-16 w-16 rounded-full border border-[var(--op-border)] object-cover object-center md:h-20 md:w-20"
+        />
+        <div className="mt-2">
+          <p className="text-sm font-semibold text-[var(--op-fg)]">Akindu Induwara Delgahagoda</p>
+          <ul
+            aria-label="Profile details"
+            className="mt-1 flex flex-wrap items-center justify-center gap-x-4 gap-y-0.5 text-xs leading-5 text-[var(--op-muted)]"
+          >
+            <li className="flex items-center justify-center gap-2">
+              <Languages aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+              <span>Sinhala · English</span>
+            </li>
+            <li className="flex items-center justify-center gap-2">
+              <MapPin aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+              <span>Sri Lanka</span>
+            </li>
+          </ul>
+        </div>
+      </div>
 
-      <p className="mt-3 text-center text-sm font-semibold text-[var(--op-fg)]">Akindu Delgahagoda</p>
-      <ul aria-label="Profile details" className="mt-2 grid justify-items-center gap-1 text-xs leading-5 text-[var(--op-muted)]">
-        <li className="flex items-center gap-2">
-          <Languages aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
-          <span>Sinhala · English</span>
-        </li>
-        <li className="flex items-center gap-2">
-          <MapPin aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
-          <span>Sri Lanka</span>
-        </li>
-      </ul>
+      <div className="hidden lg:block">
+        <img
+          src={portraitSrc}
+          alt="Akindu Delgahagoda"
+          loading="lazy"
+          className="mx-auto block h-28 w-28 rounded-full border border-[var(--op-border)] object-cover object-center"
+        />
 
-      <div className="op-hairline my-5" />
-
-      <ul className="grid gap-3">
-        {TOPIC_LINKS.map(({ id, label }) => (
-          <li key={id}>
-            <button
-              type="button"
-              onClick={() => scrollToSection(id)}
-              className={`op-toc-link ${activeId === id ? "op-toc-link-active" : ""}`}
-              aria-current={activeId === id ? "true" : undefined}
-            >
-              {label}
-            </button>
+        <p className="mt-3 text-center text-sm font-semibold text-[var(--op-fg)]">Akindu Induwara Delgahagoda</p>
+        <ul aria-label="Profile details" className="mt-2 grid justify-items-center gap-1 text-xs leading-5 text-[var(--op-muted)]">
+          <li className="flex items-center gap-2">
+            <Languages aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+            <span>Sinhala · English</span>
           </li>
-        ))}
-      </ul>
-    </nav>
+          <li className="flex items-center gap-2">
+            <MapPin aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+            <span>Sri Lanka</span>
+          </li>
+        </ul>
+
+        <div className="op-hairline my-5" />
+
+        <nav aria-label="About page sections">
+          <ul className="grid gap-3">
+            {TOPIC_LINKS.map(({ id, label }) => (
+              <li key={id}>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection(id)}
+                  className={`op-toc-link ${activeId === id ? "op-toc-link-active" : ""}`}
+                  aria-current={activeId === id ? "true" : undefined}
+                >
+                  {label}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </div>
   )
 }

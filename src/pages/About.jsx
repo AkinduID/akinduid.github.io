@@ -23,8 +23,8 @@ export default function About() {
       width="medium"
     >
       <div className="lg:grid lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-12">
-        {/* Left column: sticky identity block + table of contents (desktop only) */}
-        <aside className="hidden lg:sticky lg:top-[157px] lg:block lg:self-start">
+        {/* Compact profile on small screens; sticky profile and topics on desktop. */}
+        <aside className="mb-8 lg:sticky lg:top-[157px] lg:mb-0 lg:self-start">
           <TopicsSummary />
         </aside>
 
