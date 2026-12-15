@@ -4,9 +4,8 @@ import darkPortrait from "../../assets/images/dp-darkmode.jpeg"
 import lightPortrait from "../../assets/images/dp-lightmode.jpeg"
 
 /**
- * PortraitCard renders the site owner's circular portrait
- * with an availability status dot. The image swaps between a dark-theme and
- * light-theme variant based on the active theme.
+ * PortraitCard renders the site owner's circular portrait, swapping between
+ * dark-theme and light-theme variants based on the active theme.
  *
  * @returns {JSX.Element}
  */

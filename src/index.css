@@ -10,8 +10,7 @@
  * Design system: "Once UI / Magic Portfolio" style.
  *
  * Principles
- *  - Near-monochrome: one neutral ramp, no accent colour. The only colour on
- *    the page is the small green availability dot.
+ *  - Near-monochrome: one neutral ramp with no accent colour.
  *  - Subtle dot texture on the page, with no glow or heavy shadows.
  *  - Structure comes from 1px hairlines and whitespace, not boxed cards.
  *  - Light surface #fbfbfa / dark surface #0e0e0d (near-black, not pure black).
@@ -35,10 +34,9 @@
     --op-surface-hover: rgba(0, 0, 0, 0.045);
     --op-nav-bg: rgba(255, 255, 255, 0.7);
     --op-thumb: #eeece6;
+    --op-avatar-shadow: rgba(21, 21, 21, 0.14);
     --op-inverse-bg: #151515;
     --op-inverse-fg: #ffffff;
-    --op-status: #2ecc71;
-    --op-status-ring: rgba(46, 204, 113, 0.18);
     --op-grid: rgba(118, 118, 118, 0.055);
     --op-grid-fine: rgba(75, 125, 180, 0.055);
     --op-grid-fade: rgba(0, 0, 0, 1);
@@ -94,10 +92,9 @@
     --op-surface-hover: rgba(255, 255, 255, 0.06);
     --op-nav-bg: rgba(255, 255, 255, 0.03);
     --op-thumb: #1c1c1a;
+    --op-avatar-shadow: rgba(0, 0, 0, 0.38);
     --op-inverse-bg: #f2f2f0;
     --op-inverse-fg: #0e0e0d;
-    --op-status: #4ade80;
-    --op-status-ring: rgba(74, 222, 128, 0.15);
     --op-grid: rgba(170, 170, 170, 0.037);
     --op-grid-fine: rgba(118, 173, 255, 0.040);
     --op-grid-fade: rgba(255, 255, 255, 1);
@@ -525,47 +522,26 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /* Hero: status badge + avatar                                         */
+  /* Hero avatar                                                         */
   /* ------------------------------------------------------------------ */
-  .op-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    border-radius: 9999px;
-    border: 1px solid var(--op-border);
-    background: var(--op-surface);
-    padding: 0.375rem 0.75rem;
-    font-size: 0.6875rem;
-    font-weight: 500;
-    color: var(--op-muted);
-  }
-
-  .op-live-dot {
-    height: 6px;
-    width: 6px;
-    border-radius: 9999px;
-    background: var(--op-status);
-    box-shadow: 0 0 0 3px var(--op-status-ring);
-  }
-
   .op-avatar {
     height: 100%;
     width: 100%;
     border-radius: 50%;
-    border: 1px solid var(--op-border);
+    border: 1px solid var(--op-border-strong);
+    box-shadow: 0 8px 24px var(--op-avatar-shadow);
     object-fit: cover;
     object-position: center;
   }
 
-  .op-avatar-status {
-    position: absolute;
-    bottom: -3px;
-    right: -3px;
-    height: 16px;
-    width: 16px;
-    border-radius: 9999px;
-    background: var(--op-status);
-    border: 3px solid var(--op-bg);
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .op-avatar {
+      transition: transform 180ms ease;
+    }
+
+    .op-avatar:hover {
+      transform: scale(1.025);
+    }
   }
 
   /* ------------------------------------------------------------------ */

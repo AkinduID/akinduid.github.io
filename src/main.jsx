@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import './index.css'
 import App from './App.jsx'
+import { applyTheme, getInitialTheme } from './lib/theme.js'
+
+applyTheme(getInitialTheme())
 
 // GitHub Pages 404.html stores the originally requested path in
 // sessionStorage before redirecting to index.html (since GitHub Pages has

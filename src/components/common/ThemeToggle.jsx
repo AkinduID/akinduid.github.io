@@ -1,7 +1,6 @@
 import { Moon, Sun } from "lucide-react"
 import { useEffect, useState } from "react"
-
-const THEME_STORAGE_KEY = "portfolio-theme"
+import { applyTheme, getInitialTheme, THEME_STORAGE_KEY } from "../../lib/theme"
 
 /**
  * ThemeToggle switches between light and dark theme, persisting the choice
@@ -11,16 +10,11 @@ const THEME_STORAGE_KEY = "portfolio-theme"
  * @returns {JSX.Element}
  */
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState(() => {
-    const storedTheme = localStorage.getItem(THEME_STORAGE_KEY)
-    const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches
-
-    return storedTheme || (systemPrefersDark ? "dark" : "light")
-  })
+  const [theme, setTheme] = useState(getInitialTheme)
 
   useEffect(() => {
     localStorage.setItem(THEME_STORAGE_KEY, theme)
-    document.documentElement.classList.toggle("dark", theme === "dark")
+    applyTheme(theme)
   }, [theme])
 
   const toggleTheme = () => {
