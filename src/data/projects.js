@@ -12,6 +12,7 @@ import fazetrak from "../assets/images/projects/fazetrak.jpg"
 import aspiretrust from "../assets/images/projects/aspiretrust.png"
 import lseg from "../assets/images/projects/lseg.png"
 import floodnex from "../assets/images/projects/floodnex.png"
+import intellistream from "../assets/images/projects/intellistream.png"
 
 export const projects = [
   {
@@ -35,6 +36,17 @@ export const projects = [
     tags: ["Python", "C++", "ROS", "Computer Vision"],
     link: "https://github.com/team-vinsight",
     category: "robotics",
+  },
+   {
+    title: "IntelliStream",
+    image: intellistream,
+    date: "Jun 2026",
+    type: "Personal Project",
+    description:
+      "Real-time object detection pipeline that switches between YOLO nano, small and medium models at runtime. A PyTorch MLP selector, trained online from system telemetry, FPS and scene complexity, balances inference speed against detection quality.",
+    tags: ["Python", "PyTorch", "YOLO", "OpenCV", "Computer Vision"],
+    link: "https://github.com/team-vinsight/intellistream",
+    category: "ai",
   },
   {
     title: "Flower Exchange System",
