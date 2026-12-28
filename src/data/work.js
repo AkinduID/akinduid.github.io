@@ -10,11 +10,11 @@ export const experienceItems = [
     team: "",
     date: "Jul 2026 - Present",
     tasks: [
-      "Developed a software emulation of a hardware-dependent layer in a satellite communication system, enabling upper-layer testing without physical hardware.",
-      "Implemented DVB-RCS2 messaging tables and a multithreaded state machine for node synchronization and control-message exchange across distributed nodes.",
-      "Benchmarked throughput, jitter, and packet loss across configurations; automated test runs with Bash and developed and tested on x86 and ARM Linux.",
+      "Built a UDP-based testing layer for a satellite communication system using C++ and Linux network namespaces, enabling upper-layer testing without hardware.",
+      "Implemented messaging tables for the data link layer and a multithreaded state machine for satellite node synchronization and control-message exchange..",
+      "Created Bash scripts to automate test runs and benchmarked throughput, jitter and packet loss across different waveform and bandwidth configurations.",
     ],
-    tags: ["C++17","Linux Networking","Cmake","DVB-RCS2","UDP","Distributed Systems","Multi-threading"],
+    tags: ["C++17","Linux Networking","Cmake","UDP","Distributed Systems","Multi-threading"],
   },
   {
     logo: uomCseLogo,
@@ -36,7 +36,7 @@ export const experienceItems = [
     date: "Jan 2025 - Jun 2025",
     tasks: [
       "Developed a full-stack infrastructure automation application with Ballerina, React, and MySQL to replace manual GitHub repository provisioning across the company.",
-      "Integrated internal middleware with the GitHub API using GraphQL.",
+      "Upgraded internal middleware to integrate with new GitHub API endpoints using GraphQL.",
       "Secured the application with Asgardeo authentication and deployed it as a containerized service on Choreo for internal use.",
     ],
     tags: ["Ballerina", "React", "MySQL", "GraphQL", "Docker", "Asgardeo", "Choreo"],
