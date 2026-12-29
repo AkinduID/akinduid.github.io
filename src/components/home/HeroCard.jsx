@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom"
 import PortraitCard from "./PortraitCard"
 import { FOCUS_AREAS } from "../../data/home"
 
@@ -39,9 +38,17 @@ export default function HeroCard({ connectItems }) {
       </p>
 
       <div className="mt-[clamp(1.5rem,2.2vw,2rem)] flex flex-wrap items-center justify-center gap-[clamp(0.625rem,1vw,0.875rem)]">
-        <Link to="/about" className="op-btn op-btn-primary text-[clamp(0.78rem,0.9vw,0.9rem)]">
+        <a
+          href="#about"
+          onClick={(event) => {
+            event.preventDefault()
+            document.getElementById("about")?.scrollIntoView({ behavior: "smooth", block: "start" })
+            window.history.replaceState(null, "", "#about")
+          }}
+          className="op-btn op-btn-primary text-[clamp(0.78rem,0.9vw,0.9rem)]"
+        >
           About me <span aria-hidden="true">→</span>
-        </Link>
+        </a>
         <a
           href="https://akinduid.github.io/my-cv/"
           target="_blank"

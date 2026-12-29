@@ -10,9 +10,8 @@ import { experienceItems } from "../data/work"
 export default function Work() {
   return (
     <PageShell
-      eyebrow="Career"
+      id="work"
       title="Professional Experience"
-      description="Professional experience across satellite communications, robotics education, and infrastructure automation."
       width="narrow"
     >
       <ExperienceSection items={experienceItems} />

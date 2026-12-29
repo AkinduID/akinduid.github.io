@@ -25,9 +25,7 @@ export default function Gallery() {
 
   return (
     <PageShell
-      eyebrow="Gallery"
       title="Photography & design"
-      description="A showcase of my design work and photography."
       width="wide"
     >
       <div className="mb-8 flex flex-wrap justify-center gap-1.5">

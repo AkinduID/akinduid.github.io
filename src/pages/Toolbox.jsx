@@ -12,9 +12,8 @@ import { toolboxSections } from "../data/toolbox"
 export default function Toolbox() {
   return (
     <PageShell
-      eyebrow="Toolbox"
+      id="toolbox"
       title="Tools & technologies"
-      description="Tools, technologies, and frameworks I use to build and develop projects."
     >
       <div className="grid gap-10">
         {toolboxSections.map((section) => (

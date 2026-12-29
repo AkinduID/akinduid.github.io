@@ -6,47 +6,37 @@ const PAGE_WIDTHS = {
 }
 
 /**
- * PageShell provides the shared page-level layout used by every route: a
- * centered, max-width column with an optional editorial page header
- * (eyebrow, title and muted description) above the page content.
+ * PageShell provides the shared section layout used across the site: a
+ * centered, max-width column with an optional heading above the content.
  *
  * @param {object} props
- * @param {React.ReactNode} props.children - Page content.
- * @param {string} [props.eyebrow] - Small uppercase label shown above the title (e.g. "About").
- * @param {string} [props.title] - Page heading.
- * @param {string} [props.description] - Optional muted intro line shown under the title.
+ * @param {string} [props.id] - Optional section anchor id.
+ * @param {React.ReactNode} props.children - Section content.
+ * @param {string} [props.title] - Section heading.
  * @param {"narrow"|"medium"|"wide"} [props.width="narrow"] - Maximum content width.
- * @param {boolean} [props.verticallyCenter=false] - Center the page content in the available height.
+ * @param {boolean} [props.verticallyCenter=false] - Center the section content in the available height.
  * @returns {JSX.Element}
  */
 export default function PageShell({
+  id,
   children,
-  eyebrow,
   title,
-  description,
   width = "narrow",
   verticallyCenter = false,
 }) {
-  const hasHeader = Boolean(eyebrow || title || description)
-
   return (
     <section
+      id={id}
       className={
         verticallyCenter
-          ? "relative z-10 flex flex-1 flex-col justify-center px-6 py-12"
-          : "relative z-10 px-6 pb-16 pt-14 sm:pt-16"
+          ? "relative z-10 flex min-h-[calc(100vh-5rem)] scroll-mt-20 flex-col justify-center px-6 py-12"
+          : "relative z-10 scroll-mt-20 px-6 py-16 sm:py-20"
       }
     >
       <div className={`mx-auto w-full ${PAGE_WIDTHS[width]}`}>
-        {hasHeader && (
-          <header className="mb-5 text-center">
-            {/* {eyebrow && <p className="op-eyebrow mb-2">{eyebrow}</p>} */}
-            {/* {title && <h1 className="op-title">{title}</h1>} */}
-            {description && (
-              <p className="mx-auto mt-1 max-w-md text-sm leading-relaxed text-[var(--op-fg-2)]">
-                {description}
-              </p>
-            )}
+        {title && (
+          <header className="mb-8 text-center">
+            <h2 className="op-title">{title}</h2>
           </header>
         )}
 
