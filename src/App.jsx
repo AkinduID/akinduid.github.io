@@ -8,6 +8,7 @@ import Toolbox from "./pages/Toolbox"
 import Projects from "./pages/Projects"
 import Work from "./pages/Work"
 import NotFound from "./pages/NotFound"
+import { AuroraBackground } from "./components/ui/aurora-background"
 
 /** Route transition: a quick, subtle cross-fade (opacity only). */
 const pageVariants = {
@@ -26,7 +27,7 @@ export default function App() {
   const location = useLocation()
 
   return (
-    <div className="theme-page-root">
+    <AuroraBackground className="theme-page-root">
       <TopHeader />
 
       <main className="theme-main">
@@ -53,6 +54,6 @@ export default function App() {
       </main>
 
       <Footer />
-    </div>
+    </AuroraBackground>
   )
 }
