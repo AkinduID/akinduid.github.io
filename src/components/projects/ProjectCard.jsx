@@ -28,15 +28,15 @@ export default function ProjectCard({
 }) {
   return (
     <article
-      className="project-card-enter op-glass-card grid gap-4 rounded-[14px] p-4 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-5 sm:p-5"
+      className="project-card-enter op-glass-card flex h-full flex-col gap-3 rounded-[14px] p-4"
       data-category={category}
       style={{ animationDelay }}
     >
-      <div className="op-thumb aspect-[4/3] self-start">
+      <div className="op-thumb aspect-[16/10] w-full shrink-0">
         <img src={image} alt={title} loading="lazy" />
       </div>
 
-      <div className="min-w-0">
+      <div className="flex flex-1 flex-col min-w-0">
         <h3 className="text-[0.9375rem] font-bold tracking-tight text-[var(--op-fg)]">{title}</h3>
         <p className="mt-0.5 text-xs text-[var(--op-faint)]">
           {date} · {type}
@@ -44,25 +44,27 @@ export default function ProjectCard({
 
         <p className="mt-2 text-[0.8125rem] leading-6 text-[var(--op-muted)]">{description}</p>
 
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {tags.map((tag) => (
-            <span key={tag} className="op-chip op-chip-sm">
-              {tag}
-            </span>
-          ))}
-        </div>
+        <div className="mt-auto pt-3">
+          <div className="flex flex-wrap gap-1.5">
+            {tags.map((tag) => (
+              <span key={tag} className="op-chip op-chip-sm">
+                {tag}
+              </span>
+            ))}
+          </div>
 
-        {link ? (
-          <a
-            href={link}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="op-text-link mt-3 inline-flex items-center gap-1.5"
-          >
-            View on GitHub
-            <span aria-hidden="true">→</span>
-          </a>
-        ) : null}
+          {link ? (
+            <a
+              href={link}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="op-text-link mt-3 inline-flex items-center gap-1.5"
+            >
+              View on GitHub
+              <span aria-hidden="true">→</span>
+            </a>
+          ) : null}
+        </div>
       </div>
     </article>
   )

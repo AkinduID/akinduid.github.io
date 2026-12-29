@@ -22,9 +22,9 @@ export default function Projects() {
 
   return (
     <PageShell
-      eyebrow="Work"
+      id="projects"
       title="Projects"
-      description="Engineering projects I have built or contributed to, covering a range of technical domains."
+      width="wide"
     >
       <div className="mb-8 flex flex-wrap justify-center gap-1.5">
         {PROJECT_FILTERS.map((item) => (
@@ -40,7 +40,7 @@ export default function Projects() {
         ))}
       </div>
 
-      <div key={filter} className="grid gap-4">
+      <div key={filter} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {filteredProjects.map((project, index) => (
           <ProjectCard
             key={`${filter}-${project.title}`}
