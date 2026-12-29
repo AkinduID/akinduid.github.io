@@ -9,7 +9,7 @@
  */
 export default function MetaCard({ title, meta }) {
   return (
-    <article className="rounded-[10px] border border-[var(--op-border)] p-3">
+    <article className="op-glass-card rounded-[10px] p-3">
       <p className="text-[0.8rem] font-semibold leading-snug text-[var(--op-fg)]">{title}</p>
       <p className="mt-1 text-xs leading-5 text-[var(--op-muted)]">{meta}</p>
     </article>

@@ -12,7 +12,7 @@ export default function ExperienceSummaryCard({ experience }) {
       <h2 className="op-section-label">Current Role</h2>
       <div className="op-hairline mb-1 mt-2.5" />
 
-      <div className="op-row">
+      <div className="op-glass-card mt-3 flex gap-3.5 rounded-[14px] p-4 sm:p-5">
         {experience.logo && (
           <div className="op-logo">
             <img src={experience.logo} alt={experience.company} loading="lazy" />

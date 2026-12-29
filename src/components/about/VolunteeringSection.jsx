@@ -12,9 +12,11 @@ import VolunteeringCard from "../common/VolunteeringCard"
 export default function VolunteeringSection({ sections }) {
   return (
     <SectionBlock title="Volunteering & Extra-curricular Activities">
-      {sections.map((section) => (
-        <VolunteeringCard key={section.organization} {...section} />
-      ))}
+      <div className="mt-3 grid gap-3">
+        {sections.map((section) => (
+          <VolunteeringCard key={section.organization} {...section} />
+        ))}
+      </div>
     </SectionBlock>
   )
 }

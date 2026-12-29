@@ -40,7 +40,7 @@ export default function Projects() {
         ))}
       </div>
 
-      <div key={filter}>
+      <div key={filter} className="grid gap-4">
         {filteredProjects.map((project, index) => (
           <ProjectCard
             key={`${filter}-${project.title}`}

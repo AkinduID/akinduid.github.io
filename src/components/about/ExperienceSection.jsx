@@ -12,18 +12,18 @@ import ExperienceCard from "../common/ExperienceCard"
 export default function ExperienceSection({ items }) {
   return (
     <SectionBlock title="Experience">
-      <ul aria-label="Experience timeline" className="grid">
+      <ul aria-label="Experience timeline" className="mt-3 grid gap-4">
         {items.map((item, index) => (
           <li key={item.company} className="relative pl-6">
             {index < items.length - 1 && (
               <span
                 aria-hidden="true"
-                className="absolute bottom-[-25px] left-[4.5px] top-[25px] w-px bg-[var(--op-border-strong)]"
+                className="absolute bottom-[-2.5rem] left-[4.5px] top-[1.875rem] w-px bg-[var(--op-border-strong)]"
               />
             )}
             <span
               aria-hidden="true"
-              className="absolute left-0 top-5 z-10 h-2.5 w-2.5 rounded-full border-2 border-[var(--op-muted)] bg-[var(--op-bg)]"
+              className="absolute left-0 top-6 z-10 h-2.5 w-2.5 rounded-full border-2 border-[var(--op-muted)] bg-[var(--op-bg)]"
             />
             <ExperienceCard {...item} />
           </li>

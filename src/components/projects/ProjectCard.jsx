@@ -28,7 +28,7 @@ export default function ProjectCard({
 }) {
   return (
     <article
-      className="project-card-enter grid gap-4 border-b border-[var(--op-hairline)] py-6 first:pt-0 last:border-b-0 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-5"
+      className="project-card-enter op-glass-card grid gap-4 rounded-[14px] p-4 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-5 sm:p-5"
       data-category={category}
       style={{ animationDelay }}
     >

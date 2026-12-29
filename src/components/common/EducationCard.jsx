@@ -13,7 +13,7 @@
  */
 export default function EducationCard({ logo, institution, degree, year, details }) {
   return (
-    <article className="op-row">
+    <article className="op-glass-card flex gap-3.5 rounded-[14px] p-4 sm:p-5">
       <div className="op-logo">
         <img src={logo} alt={institution} loading="lazy" />
       </div>
