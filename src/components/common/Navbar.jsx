@@ -1,54 +1,77 @@
-import { BriefcaseBusiness, FolderKanban, Home, Toolbox, UserRound } from "lucide-react"
-import { NavLink } from "react-router-dom"
+import { Award, BriefcaseBusiness, FolderKanban, GraduationCap, Home, Toolbox, UserRound } from "lucide-react"
+import { useLocation, useNavigate } from "react-router-dom"
+import { FloatingDock } from "@/components/ui/floating-dock"
+import useActiveSection from "../../hooks/useActiveSection"
 
-/** Primary site navigation links, rendered in both desktop and mobile layouts. */
+/** Primary site navigation links targeting sections on the single-page layout. */
 const NAV_LINKS = [
-  { href: "/", label: "Home", Icon: Home },
-  { href: "/about", label: "About", Icon: UserRound },
-  { href: "/work", label: "Work", Icon: BriefcaseBusiness },
-  { href: "/projects", label: "Projects", Icon: FolderKanban },
-  { href: "/toolbox", label: "Toolbox", Icon: Toolbox },
+  { id: "home", href: "#home", label: "Home", Icon: Home },
+  { id: "about", href: "#about", label: "About", Icon: UserRound },
+  { id: "education", href: "#education", label: "Education", Icon: GraduationCap },
+  { id: "work", href: "#work", label: "Work", Icon: BriefcaseBusiness },
+  { id: "projects", href: "#projects", label: "Projects", Icon: FolderKanban },
+  { id: "toolbox", href: "#toolbox", label: "Toolbox", Icon: Toolbox },
+  { id: "highlights", href: "#highlights", label: "Highlights", Icon: Award },
 ]
 
+/** Section ids in page order, kept at module level so the scroll observer stays stable. */
+const SECTION_IDS = NAV_LINKS.map(({ id }) => id)
+
 /**
- * Navbar renders the primary site navigation as a floating, text-only pill
- * on desktop and a compact icon-only pill on tablet and mobile.
+ * Navbar renders the primary site navigation as a fixed bottom macOS-style
+ * FloatingDock that scrolls smoothly to sections and highlights the active one.
  *
  * @returns {JSX.Element}
  */
 export default function Navbar() {
-  const linkClassName = ({ isActive }) =>
-    `theme-nav-link ${isActive ? "theme-nav-link-active" : ""}`
+  const activeId = useActiveSection(SECTION_IDS)
+  const location = useLocation()
+  const navigate = useNavigate()
 
-  const iconClassName = ({ isActive }) =>
-    `theme-nav-icon h-8 w-8 ${isActive ? "theme-nav-icon-active" : ""}`
+  const handleNavClick = (event, id) => {
+    event.preventDefault()
+
+    if (location.pathname !== "/") {
+      navigate(`/#${id}`)
+      return
+    }
+
+    const target = document.getElementById(id)
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" })
+      window.history.replaceState(null, "", `#${id}`)
+    }
+  }
+
+  const items = NAV_LINKS.map(({ id, href, label, Icon }) => {
+    const isActive = location.pathname === "/" && activeId === id
+    return {
+      title: label,
+      href,
+      isActive,
+      onClick: (event) => handleNavClick(event, id),
+      icon: (
+        <Icon
+          className={`h-full w-full ${
+            isActive
+              ? "text-neutral-900 dark:text-white"
+              : "text-neutral-500 dark:text-neutral-300"
+          }`}
+          strokeWidth={isActive ? 2.25 : 1.75}
+        />
+      ),
+    }
+  })
 
   return (
-    <nav aria-label="Primary" className="theme-nav-shell w-fit rounded-full p-1.5">
-      {/* Desktop: text links */}
-      <div className="hidden items-center gap-0.5 lg:flex">
-        {NAV_LINKS.map(({ href, label }) => (
-          <NavLink key={label} to={href} end={href === "/"} className={linkClassName}>
-            {label}
-          </NavLink>
-        ))}
+    <div className="pointer-events-none fixed left-4 top-1/2 z-50 -translate-y-1/2">
+      <div className="pointer-events-auto">
+        <FloatingDock
+          items={items}
+          desktopClassName="theme-nav-shell"
+          mobileClassName="theme-nav-shell rounded-full"
+        />
       </div>
-
-      {/* Tablet and mobile: icon-only links */}
-      <div className="flex items-center gap-0.5 lg:hidden">
-        {NAV_LINKS.map(({ href, label, Icon }) => (
-          <NavLink
-            key={label}
-            to={href}
-            end={href === "/"}
-            aria-label={label}
-            title={label}
-            className={iconClassName}
-          >
-            <Icon className="h-4 w-4" strokeWidth={2} />
-          </NavLink>
-        ))}
-      </div>
-    </nav>
+    </div>
   )
 }
