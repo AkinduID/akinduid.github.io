@@ -11,7 +11,7 @@ export default function MetaCard({ title, meta, compact = false }) {
   return (
     <article className={`op-glass-card rounded-[10px] ${compact ? "p-2.5" : "p-3"}`}>
       <p className="text-[0.8rem] font-semibold leading-snug text-[var(--op-fg)]">{title}</p>
-      {!compact && <p className="mt-1 text-xs leading-5 text-[var(--op-muted)]">{meta}</p>}
+      <p className="mt-1 text-xs leading-5 text-[var(--op-muted)]">{meta}</p>
     </article>
   )
 }

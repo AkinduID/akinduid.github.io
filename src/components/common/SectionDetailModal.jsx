@@ -11,10 +11,19 @@ import { X } from "lucide-react"
  * @param {boolean} props.open - Whether the modal is visible.
  * @param {() => void} props.onClose - Callback invoked when the modal is dismissed.
  * @param {string} props.title - Heading shown in the modal header.
+ * @param {React.ReactNode} [props.headerAction] - Optional action displayed beside the heading.
+ * @param {boolean} [props.fillHeight=false] - Whether the dialog should fill its maximum height.
  * @param {React.ReactNode} props.children - Full-detail section content.
  * @returns {JSX.Element|null}
  */
-export default function SectionDetailModal({ open, onClose, title, children }) {
+export default function SectionDetailModal({
+  open,
+  onClose,
+  title,
+  headerAction,
+  fillHeight = false,
+  children,
+}) {
   useEffect(() => {
     if (!open) {
       return undefined
@@ -52,10 +61,15 @@ export default function SectionDetailModal({ open, onClose, title, children }) {
     >
       <div
         onClick={(event) => event.stopPropagation()}
-        className="flex max-h-[88vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-[var(--op-border-strong)] bg-white/90 shadow-2xl backdrop-blur-2xl dark:bg-black/90"
+        className={`flex max-h-[88vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-[var(--op-border-strong)] bg-white/90 shadow-2xl backdrop-blur-2xl dark:bg-black/90 ${
+          fillHeight ? "h-[88vh]" : ""
+        }`}
       >
-        <header className="flex shrink-0 items-center justify-between gap-4 border-b border-[var(--op-hairline)] px-5 py-4 sm:px-7">
-          <h2 className="op-title text-lg sm:text-xl">{title}</h2>
+        <header className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-[var(--op-hairline)] px-5 py-4 sm:px-7">
+          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-2">
+            <h2 className="op-title shrink-0 text-lg sm:text-xl">{title}</h2>
+            {headerAction}
+          </div>
           <button
             type="button"
             onClick={onClose}

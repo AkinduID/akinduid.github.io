@@ -2,8 +2,9 @@ import SectionBlock from "../common/SectionBlock"
 import EducationCard from "../common/EducationCard"
 
 /**
- * EducationSection renders the Education block on the About page as a
- * timeline of EducationCard rows.
+ * EducationSection renders education entries as a timeline of EducationCard
+ * rows. The compact view shows summaries; the expanded view shows details for
+ * every entry.
  *
  * @param {object} props
  * @param {Array<object>} props.items - Education entries to render (see EducationCard for shape).
