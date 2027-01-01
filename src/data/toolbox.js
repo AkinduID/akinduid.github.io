@@ -202,5 +202,5 @@ export const topSkills = [
   { name: "Raspberry Pi", icon: raspberryPiLogo },
   { name: "ESP32", icon: esp32Logo },
   { name: "ROS", icon: rosLogo },
-  { name: "Adobe Photoshop", icon: psLogo },
+  // { name: "Adobe Photoshop", icon: psLogo },
 ]
