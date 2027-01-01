@@ -13,9 +13,9 @@
  * @param {string[]} props.tags - Technology or skill tags associated with the role.
  * @returns {JSX.Element}
  */
-export default function ExperienceCard({ logo, role, company, team, date, tasks, tags }) {
+export default function ExperienceCard({ logo, role, company, team, date, tasks, tags, compact = false }) {
   return (
-    <article className="op-glass-card flex gap-3.5 rounded-[14px] p-4 sm:p-5">
+    <article className={`op-glass-card flex gap-3.5 rounded-[14px] ${compact ? "p-3.5" : "p-4 sm:p-5"}`}>
       <div className="op-logo">
         <img src={logo} alt={company} loading="lazy" />
       </div>
@@ -32,19 +32,23 @@ export default function ExperienceCard({ logo, role, company, team, date, tasks,
           <span className="op-row-meta">{date}</span>
         </div>
 
-        <ul className="op-list">
-          {tasks.map((task) => (
-            <li key={task}>{task}</li>
-          ))}
-        </ul>
+        {!compact && (
+          <>
+            <ul className="op-list">
+              {tasks.map((task) => (
+                <li key={task}>{task}</li>
+              ))}
+            </ul>
 
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {tags.map((tag) => (
-            <span key={tag} className="op-chip op-chip-sm">
-              {tag}
-            </span>
-          ))}
-        </div>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {tags.map((tag) => (
+                <span key={tag} className="op-chip op-chip-sm">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </>
+        )}
       </div>
     </article>
   )

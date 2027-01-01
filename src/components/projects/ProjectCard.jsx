@@ -25,10 +25,11 @@ export default function ProjectCard({
   link,
   category,
   animationDelay,
+  compact = false,
 }) {
   return (
     <article
-      className="project-card-enter op-glass-card flex h-full flex-col gap-3 rounded-[14px] p-4"
+      className={`project-card-enter op-glass-card flex h-full flex-col gap-3 rounded-[14px] ${compact ? "p-3" : "p-4"}`}
       data-category={category}
       style={{ animationDelay }}
     >
@@ -36,29 +37,33 @@ export default function ProjectCard({
         <img src={image} alt={title} loading="lazy" />
       </div>
 
-      <div className="flex flex-1 flex-col min-w-0">
+      <div className="flex min-w-0 flex-1 flex-col">
         <h3 className="text-[0.9375rem] font-bold tracking-tight text-[var(--op-fg)]">{title}</h3>
         <p className="mt-0.5 text-xs text-[var(--op-faint)]">
           {date} · {type}
         </p>
 
-        <p className="mt-2 text-[0.8125rem] leading-6 text-[var(--op-muted)]">{description}</p>
+        {!compact && (
+          <p className="mt-2 text-[0.8125rem] leading-6 text-[var(--op-muted)]">{description}</p>
+        )}
 
         <div className="mt-auto pt-3">
-          <div className="flex flex-wrap gap-1.5">
-            {tags.map((tag) => (
-              <span key={tag} className="op-chip op-chip-sm">
-                {tag}
-              </span>
-            ))}
-          </div>
+          {!compact && (
+            <div className="flex flex-wrap gap-1.5">
+              {tags.map((tag) => (
+                <span key={tag} className="op-chip op-chip-sm">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
 
           {link ? (
             <a
               href={link}
               target="_blank"
               rel="noreferrer noopener"
-              className="op-text-link mt-3 inline-flex items-center gap-1.5"
+              className={`op-text-link inline-flex items-center gap-1.5 ${compact ? "" : "mt-3"}`}
             >
               View on GitHub
               <span aria-hidden="true">→</span>

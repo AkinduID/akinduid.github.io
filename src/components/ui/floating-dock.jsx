@@ -1,8 +1,8 @@
 "use client";
 /**
  * Note: Use position fixed according to your needs.
- * Desktop dock is oriented vertically and works best anchored to the left-middle edge.
- * Mobile dock collapses to a toggle button anchored near the same edge.
+ * Desktop dock is oriented horizontally and anchored to the bottom middle.
+ * Mobile dock collapses to a toggle button anchored at the bottom middle.
  **/
 
 import { cn } from "@/lib/utils";
@@ -35,23 +35,23 @@ const FloatingDockMobile = ({
         {open && (
           <motion.div
             layoutId="nav"
-            className="absolute inset-x-0 top-full mt-2 flex flex-col gap-2">
+            className="absolute inset-x-0 bottom-full mb-2 flex flex-col gap-2">
             {items.map((item, idx) => (
               <motion.div
                 key={item.title}
-                initial={{ opacity: 0, y: -10 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{
                   opacity: 1,
                   y: 0,
                 }}
                 exit={{
                   opacity: 0,
-                  y: -10,
+                  y: 10,
                   transition: {
-                    delay: (items.length - 1 - idx) * 0.05,
+                    delay: idx * 0.05,
                   },
                 }}
-                transition={{ delay: idx * 0.05 }}>
+                transition={{ delay: (items.length - 1 - idx) * 0.05 }}>
                 <a
                   href={item.href}
                   key={item.title}
@@ -89,24 +89,24 @@ const FloatingDockDesktop = ({
   items,
   className
 }) => {
-  let mouseY = useMotionValue(Infinity);
+  let mouseX = useMotionValue(Infinity);
   return (
     <motion.div
-      onMouseMove={(e) => mouseY.set(e.clientY)}
-      onMouseLeave={() => mouseY.set(Infinity)}
+      onMouseMove={(e) => mouseX.set(e.clientX)}
+      onMouseLeave={() => mouseX.set(Infinity)}
       className={cn(
-        "hidden w-16 flex-col items-start gap-4 rounded-2xl bg-gray-50 py-4 pl-3 md:flex dark:bg-neutral-900",
+        "mx-auto hidden h-16 items-end gap-4 rounded-2xl bg-gray-50 px-4 pb-3 md:flex dark:bg-neutral-900",
         className
       )}>
       {items.map((item) => (
-        <IconContainer mouseY={mouseY} key={item.title} {...item} />
+        <IconContainer mouseX={mouseX} key={item.title} {...item} />
       ))}
     </motion.div>
   );
 };
 
 function IconContainer({
-  mouseY,
+  mouseX,
   title,
   icon,
   href,
@@ -115,10 +115,10 @@ function IconContainer({
 }) {
   let ref = useRef(null);
 
-  let distance = useTransform(mouseY, (val) => {
-    let bounds = ref.current?.getBoundingClientRect() ?? { y: 0, height: 0 };
+  let distance = useTransform(mouseX, (val) => {
+    let bounds = ref.current?.getBoundingClientRect() ?? { x: 0, width: 0 };
 
-    return val - bounds.y - bounds.height / 2;
+    return val - bounds.x - bounds.width / 2;
   });
 
   let widthTransform = useTransform(distance, [-150, 0, 150], [40, 72, 40]);
@@ -169,10 +169,10 @@ function IconContainer({
         <AnimatePresence>
           {hovered && (
             <motion.div
-              initial={{ opacity: 0, x: -6, y: "-50%" }}
-              animate={{ opacity: 1, x: 0, y: "-50%" }}
-              exit={{ opacity: 0, x: -2, y: "-50%" }}
-              className="absolute left-full top-1/2 ml-3 w-fit rounded-md border border-gray-200 bg-gray-100 px-2 py-0.5 text-xs whitespace-pre text-neutral-700 dark:border-neutral-900 dark:bg-neutral-800 dark:text-white">
+              initial={{ opacity: 0, y: 10, x: "-50%" }}
+              animate={{ opacity: 1, y: 0, x: "-50%" }}
+              exit={{ opacity: 0, y: 2, x: "-50%" }}
+              className="absolute -top-8 left-1/2 w-fit rounded-md border border-gray-200 bg-gray-100 px-2 py-0.5 text-xs whitespace-pre text-neutral-700 dark:border-neutral-900 dark:bg-neutral-800 dark:text-white">
               {title}
             </motion.div>
           )}

@@ -9,9 +9,9 @@
  * @param {string[]} props.details - Descriptions of the role or contributions.
  * @returns {JSX.Element}
  */
-export default function VolunteeringCard({ logo, organization, details }) {
+export default function VolunteeringCard({ logo, organization, details, compact = false }) {
   return (
-    <article className="op-glass-card flex gap-3.5 rounded-[14px] p-4 sm:p-5">
+    <article className={`op-glass-card flex gap-3.5 rounded-[14px] ${compact ? "items-center p-3.5" : "p-4 sm:p-5"}`}>
       <div className="op-logo">
         <img src={logo} alt={organization} loading="lazy" />
       </div>
@@ -19,11 +19,13 @@ export default function VolunteeringCard({ logo, organization, details }) {
       <div className="min-w-0 flex-1">
         <p className="op-row-title">{organization}</p>
 
-        <ul className="op-list">
-          {details.map((detail) => (
-            <li key={detail}>{detail}</li>
-          ))}
-        </ul>
+        {!compact && (
+          <ul className="op-list">
+            {details.map((detail) => (
+              <li key={detail}>{detail}</li>
+            ))}
+          </ul>
+        )}
       </div>
     </article>
   )

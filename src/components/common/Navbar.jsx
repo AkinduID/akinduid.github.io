@@ -2,6 +2,8 @@ import { Award, BriefcaseBusiness, FolderKanban, GraduationCap, Home, Toolbox, U
 import { useLocation, useNavigate } from "react-router-dom"
 import { FloatingDock } from "@/components/ui/floating-dock"
 import useActiveSection from "../../hooks/useActiveSection"
+import Logo from "./Logo"
+import ThemeToggle from "./ThemeToggle"
 
 /** Primary site navigation links targeting sections on the single-page layout. */
 const NAV_LINKS = [
@@ -18,8 +20,9 @@ const NAV_LINKS = [
 const SECTION_IDS = NAV_LINKS.map(({ id }) => id)
 
 /**
- * Navbar renders the primary site navigation as a fixed bottom macOS-style
- * FloatingDock that scrolls smoothly to sections and highlights the active one.
+ * Navbar renders the fixed bottom chrome: the Logo in the left corner, the
+ * horizontal macOS-style FloatingDock centered in the middle, and the
+ * ThemeToggle in the right corner.
  *
  * @returns {JSX.Element}
  */
@@ -31,6 +34,10 @@ export default function Navbar() {
   const handleNavClick = (event, id) => {
     event.preventDefault()
 
+    if (document.body.dataset.modalOpen === "true") {
+      return
+    }
+
     if (location.pathname !== "/") {
       navigate(`/#${id}`)
       return
@@ -38,7 +45,7 @@ export default function Navbar() {
 
     const target = document.getElementById(id)
     if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" })
+      target.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" })
       window.history.replaceState(null, "", `#${id}`)
     }
   }
@@ -64,13 +71,23 @@ export default function Navbar() {
   })
 
   return (
-    <div className="pointer-events-none fixed left-4 top-1/2 z-50 -translate-y-1/2">
-      <div className="pointer-events-auto">
-        <FloatingDock
-          items={items}
-          desktopClassName="theme-nav-shell"
-          mobileClassName="theme-nav-shell rounded-full"
-        />
+    <div className="pointer-events-none fixed inset-x-0 bottom-5 z-50 px-5">
+      <div className="relative flex h-16 items-center justify-center">
+        <div className="pointer-events-auto absolute left-0 top-1/2 -translate-y-1/2">
+          <Logo />
+        </div>
+
+        <div className="pointer-events-auto">
+          <FloatingDock
+            items={items}
+            desktopClassName="theme-nav-shell"
+            mobileClassName="theme-nav-shell rounded-full"
+          />
+        </div>
+
+        <div className="pointer-events-auto absolute right-0 top-1/2 -translate-y-1/2">
+          <ThemeToggle />
+        </div>
       </div>
     </div>
   )

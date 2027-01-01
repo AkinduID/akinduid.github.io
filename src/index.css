@@ -44,9 +44,9 @@
     --op-grid: rgba(118, 118, 118, 0.055);
     --op-grid-fine: rgba(75, 125, 180, 0.055);
     --op-grid-fade: rgba(0, 0, 0, 1);
-    --op-glow: rgba(120, 144, 156, 0.58);
-    --op-glow-soft: rgba(71, 85, 105, 0.38);
-    --op-glow-mid: rgba(186, 199, 210, 0.62);
+--op-glow: rgba(235, 185, 157, 0.48);
+--op-glow-soft: rgba(250, 224, 202, 0.38);
+--op-glow-mid: rgba(226, 200, 166, 0.52);
 
     /* --- shadcn/ui variables (kept so `shadcn add` keeps working) --- */
     --background: #fbfbfa;
@@ -233,6 +233,14 @@
     .aurora-background-layer::after {
       animation: none;
     }
+  }
+
+  body[data-modal-open="true"] [data-scroll-panel] {
+    overflow: hidden !important;
+  }
+
+  body[data-modal-open="true"] [data-scroll-track] {
+    overflow: hidden !important;
   }
 
   .theme-main {

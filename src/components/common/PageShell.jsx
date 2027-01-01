@@ -21,22 +21,29 @@ export default function PageShell({
   id,
   children,
   title,
+  headerAction,
   width = "narrow",
   verticallyCenter = false,
 }) {
   return (
     <section
       id={id}
+      data-scroll-panel
       className={
         verticallyCenter
-          ? "relative z-10 flex min-h-[calc(100vh-5rem)] scroll-mt-20 flex-col justify-center px-6 py-12"
-          : "relative z-10 scroll-mt-20 px-6 py-16 sm:py-20"
+          ? "relative z-10 flex h-full w-screen shrink-0 snap-start flex-col overflow-y-auto overflow-x-hidden px-6 pb-28 pt-12 sm:pt-14"
+          : "relative z-10 h-full w-screen shrink-0 snap-start overflow-y-auto overflow-x-hidden px-6 pb-28 pt-12 sm:pt-14"
       }
     >
-      <div className={`mx-auto w-full ${PAGE_WIDTHS[width]}`}>
+      <div
+        className={`mx-auto w-full ${PAGE_WIDTHS[width]} ${
+          verticallyCenter ? "my-auto" : ""
+        }`}
+      >
         {title && (
-          <header className="mb-8 text-center">
+          <header className="mb-8 flex flex-wrap items-center justify-center gap-3">
             <h2 className="op-title">{title}</h2>
+            {headerAction}
           </header>
         )}
 

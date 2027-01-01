@@ -18,7 +18,9 @@ export default function Logo() {
       return
     }
 
-    document.getElementById("home")?.scrollIntoView({ behavior: "smooth", block: "start" })
+    document
+      .getElementById("home")
+      ?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" })
     window.history.replaceState(null, "", "#home")
   }
 

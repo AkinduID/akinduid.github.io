@@ -8,7 +8,7 @@ import { SOCIAL_LINKS } from "../../data/home"
  */
 export default function Footer() {
   return (
-    <footer className="px-6 pb-10">
+    <footer className="px-6 pb-24">
       <div className="mx-auto max-w-[44rem]">
         <div className="op-hairline" />
 
