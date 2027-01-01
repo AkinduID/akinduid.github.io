@@ -6,7 +6,6 @@ import cLogo from "../assets/icons/programming/c.png"
 import cppLogo from "../assets/icons/programming/cpp.png"
 import javaLogo from "../assets/icons/programming/java.png"
 import csharpLogo from "../assets/icons/programming/csharp.png"
-import markdownLogo from "../assets/icons/programming/markdown.png"
 import typescriptLogo from "../assets/icons/programming/typescript.png"
 import powershellLogo from "../assets/icons/programming/powershell.png"
 import bashLogo from "../assets/icons/programming/bash.png"
@@ -61,18 +60,15 @@ import graphqlLogo from "../assets/icons/backend/GraphQL.png"
 import postmanLogo from "../assets/icons/backend/Postman.png"
 import restapiLogo from "../assets/icons/backend/restapi.png"
 
+/*
 import vscodeLogo from "../assets/icons/ides/vscode.png"
 import visualStudioLogo from "../assets/icons/ides/visualstudio.png"
 import datagripLogo from "../assets/icons/ides/DataGrip.png"
-import latexLogo from "../assets/icons/ides/LaTeX.png"
 import cmakeLogo from "../assets/icons/ides/CMake.png"
 import windowsLogo from "../assets/icons/ides/Windows 11.png"
 import appleLogo from "../assets/icons/ides/Apple.png"
 import ubuntuLogo from "../assets/icons/ides/Ubuntu.png"
-
-import psLogo from "../assets/icons/design/ps.png"
-import aiLogo from "../assets/icons/design/ai.png"
-import figmaLogo from "../assets/icons/design/Figma.png"
+*/
 
 export const toolboxSections = [
   {
@@ -103,14 +99,16 @@ export const toolboxSections = [
   },
 
   {
-    title: "Deep Learning & Computer Vision",
+    title: "Frontend & UI",
     items: [
-      { name: "OpenCV", icon: opencvLogo },
-      { name: "MediaPipe", icon: mediapipeLogo },
-      { name: "TensorFlow", icon: tensorflowLogo },
-      { name: "PyTorch", icon: pytorchLogo },
-      { name: "ONNX", icon: onnxLogo },
-      { name: "YOLO", icon: yoloLogo },
+      { name: "HTML5", icon: htmlLogo },
+      { name: "CSS3", icon: cssLogo },
+      { name: "Streamlit", icon: streamlitLogo },
+      { name: "PyQt", icon: pyqtLogo },
+      { name: "React", icon: reactLogo },
+      { name: "Tailwind CSS", icon: tailwindLogo },
+      { name: "Vite", icon: viteLogo },
+      { name: "Redux", icon: reduxLogo },
     ],
   },
 
@@ -152,16 +150,14 @@ export const toolboxSections = [
   },
 
   {
-    title: "Frontend & UI",
+    title: "Deep Learning & Computer Vision",
     items: [
-      { name: "HTML5", icon: htmlLogo },
-      { name: "CSS3", icon: cssLogo },
-      { name: "Streamlit", icon: streamlitLogo },
-      { name: "PyQt", icon: pyqtLogo },
-      { name: "React", icon: reactLogo },
-      { name: "Tailwind CSS", icon: tailwindLogo },
-      { name: "Vite", icon: viteLogo },
-      { name: "Redux", icon: reduxLogo },
+      { name: "OpenCV", icon: opencvLogo },
+      { name: "MediaPipe", icon: mediapipeLogo },
+      { name: "TensorFlow", icon: tensorflowLogo },
+      { name: "PyTorch", icon: pytorchLogo },
+      { name: "ONNX", icon: onnxLogo },
+      { name: "YOLO", icon: yoloLogo },
     ],
   },
 
@@ -177,6 +173,7 @@ export const toolboxSections = [
     ],
   },
 
+  /*
   {
     title: "IDEs & Dev. Environments",
     items: [
@@ -189,23 +186,8 @@ export const toolboxSections = [
       { name: "macOS", icon: appleLogo },
     ],
   },
+  */
 
-  {
-    title: "Documentation",
-    items: [
-      { name: "LaTeX", icon: latexLogo },
-      { name: "Markdown", icon: markdownLogo },
-    ],
-  },
-
-  {
-    title: "Graphic Design",
-    items: [
-      { name: "Adobe Photoshop", icon: psLogo },
-      { name: "Adobe Illustrator", icon: aiLogo },
-      { name: "Figma", icon: figmaLogo },
-    ],
-  },
 ]
 
 export const topSkills = [
