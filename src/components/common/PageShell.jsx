@@ -15,6 +15,7 @@ const PAGE_WIDTHS = {
  * @param {string} [props.title] - Section heading.
  * @param {"narrow"|"medium"|"wide"} [props.width="narrow"] - Maximum content width.
  * @param {boolean} [props.verticallyCenter=false] - Center the section content in the available height.
+ * @param {"compact"|"default"} [props.topPadding="compact"] - Spacing above the page content.
  * @returns {JSX.Element}
  */
 export default function PageShell({
@@ -24,15 +25,19 @@ export default function PageShell({
   headerAction,
   width = "narrow",
   verticallyCenter = false,
+  topPadding = "compact",
 }) {
+  const topPaddingClasses =
+    topPadding === "default" ? "pt-12 sm:pt-14" : "pt-8 sm:pt-10"
+
   return (
     <section
       id={id}
       data-scroll-panel
       className={
         verticallyCenter
-          ? "relative z-10 flex h-full w-screen shrink-0 snap-start flex-col overflow-y-auto overflow-x-hidden px-6 pb-28 pt-12 sm:pt-14"
-          : "relative z-10 h-full w-screen shrink-0 snap-start overflow-y-auto overflow-x-hidden px-6 pb-28 pt-12 sm:pt-14"
+          ? `relative z-10 flex h-full w-screen shrink-0 snap-start flex-col overflow-y-auto overflow-x-hidden px-6 pb-28 ${topPaddingClasses}`
+          : `relative z-10 h-full w-screen shrink-0 snap-start overflow-y-auto overflow-x-hidden px-6 pb-28 ${topPaddingClasses}`
       }
     >
       <div

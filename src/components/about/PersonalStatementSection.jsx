@@ -21,7 +21,7 @@ export default function PersonalStatementSection() {
           src={portraitSrc}
           alt="Akindu Delgahagoda"
           loading="lazy"
-          className="h-36 w-36 shrink-0 rounded-[20px] border border-[var(--op-border)] object-cover object-center sm:h-40 sm:w-40"
+          className="h-28 w-28 shrink-0 rounded-[18px] border border-[var(--op-border)] object-cover object-center sm:h-32 sm:w-32"
         />
 
         <div className="min-w-0 flex-1 text-center sm:text-left">
