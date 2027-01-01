@@ -2,7 +2,7 @@ import { FaGithub, FaLinkedin, FaInstagram, FaTwitter, FaFacebook, FaDiscord } f
 import { SiBehance } from "react-icons/si"
 import { FiMail } from "react-icons/fi"
 
-/** Social/contact links shown in the navbar footer and hero "connect" row. */
+/** Social/contact links shown in the navbar footer and About page. */
 export const SOCIAL_LINKS = [
   {
     icon: FiMail,
@@ -54,5 +54,5 @@ export const SOCIAL_LINKS = [
   },
 ]
 
-/** Focus areas displayed as static chips in the hero section. */
-export const FOCUS_AREAS = ["Robotics", "IoT", "Computer Vision","Embedded Systems", "AI", "HPC"]
+/** Focus areas displayed on the About page. */
+export const FOCUS_AREAS = ["Robotics", "IoT", "Computer Vision", "Embedded Systems", "AI", "HPC"]

@@ -5,9 +5,8 @@ import darkPortrait from "../../assets/images/dp-darkmode.jpeg"
 import lightPortrait from "../../assets/images/dp-lightmode.jpeg"
 
 /**
- * PersonalStatementSection renders an "About Me" introduction pairing a short
- * personal statement with a theme-aware portrait. It is not currently wired
- * into the About page (the sticky TopicsSummary shows the same identity block).
+ * PersonalStatementSection renders an "About Me" introduction pairing a
+ * personal statement with a theme-aware portrait.
  *
  * @returns {JSX.Element}
  */
@@ -22,15 +21,17 @@ export default function PersonalStatementSection() {
           src={portraitSrc}
           alt="Akindu Delgahagoda"
           loading="lazy"
-          className="h-36 w-36 shrink-0 rounded-[20px] border border-[var(--op-border)] object-cover object-center sm:h-40 sm:w-40"
+          className="h-28 w-28 shrink-0 rounded-[18px] border border-[var(--op-border)] object-cover object-center sm:h-32 sm:w-32"
         />
 
         <div className="min-w-0 flex-1 text-center sm:text-left">
           <p className="text-xl font-bold tracking-tight text-[var(--op-fg)]">Akindu Delgahagoda</p>
           <p className="mt-2 text-[0.8125rem] leading-7 text-[var(--op-muted)]">
-            I build intelligent systems by combining embedded hardware, software, and AI
-            technologies to bridge the physical and digital worlds. Outside engineering, I explore
-            photography, design, and hiking.
+            I studied Computer Science and Engineering (Integrated Computer Engineering) at the
+            University of Moratuwa and have worked across embedded systems, robotics, and AI. My
+            experience ranges from infrastructure automation and ROS 2 education to software for
+            satellite communication systems. I enjoy turning ideas into dependable systems that
+            connect software with the physical world.
           </p>
         </div>
       </div>

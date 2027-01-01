@@ -6,47 +6,49 @@ const PAGE_WIDTHS = {
 }
 
 /**
- * PageShell provides the shared page-level layout used by every route: a
- * centered, max-width column with an optional editorial page header
- * (eyebrow, title and muted description) above the page content.
+ * PageShell provides the shared section layout used across the site: a
+ * centered, max-width column with an optional heading above the content.
  *
  * @param {object} props
- * @param {React.ReactNode} props.children - Page content.
- * @param {string} [props.eyebrow] - Small uppercase label shown above the title (e.g. "About").
- * @param {string} [props.title] - Page heading.
- * @param {string} [props.description] - Optional muted intro line shown under the title.
+ * @param {string} [props.id] - Optional section anchor id.
+ * @param {React.ReactNode} props.children - Section content.
+ * @param {string} [props.title] - Section heading.
  * @param {"narrow"|"medium"|"wide"} [props.width="narrow"] - Maximum content width.
- * @param {boolean} [props.verticallyCenter=false] - Center the page content in the available height.
+ * @param {boolean} [props.verticallyCenter=false] - Center the section content in the available height.
+ * @param {"compact"|"default"} [props.topPadding="compact"] - Spacing above the page content.
  * @returns {JSX.Element}
  */
 export default function PageShell({
+  id,
   children,
-  eyebrow,
   title,
-  description,
+  headerAction,
   width = "narrow",
   verticallyCenter = false,
+  topPadding = "compact",
 }) {
-  const hasHeader = Boolean(eyebrow || title || description)
+  const topPaddingClasses =
+    topPadding === "default" ? "pt-12 sm:pt-14" : "pt-8 sm:pt-10"
 
   return (
     <section
+      id={id}
+      data-scroll-panel
       className={
         verticallyCenter
-          ? "relative z-10 flex flex-1 flex-col justify-center px-6 py-12"
-          : "relative z-10 px-6 pb-16 pt-14 sm:pt-16"
+          ? `relative z-10 flex h-full w-screen shrink-0 snap-start flex-col overflow-y-auto overflow-x-hidden px-6 pb-28 ${topPaddingClasses}`
+          : `relative z-10 h-full w-screen shrink-0 snap-start overflow-y-auto overflow-x-hidden px-6 pb-28 ${topPaddingClasses}`
       }
     >
-      <div className={`mx-auto w-full ${PAGE_WIDTHS[width]}`}>
-        {hasHeader && (
-          <header className="mb-5 text-center">
-            {/* {eyebrow && <p className="op-eyebrow mb-2">{eyebrow}</p>} */}
-            {/* {title && <h1 className="op-title">{title}</h1>} */}
-            {description && (
-              <p className="mx-auto mt-1 max-w-md text-sm leading-relaxed text-[var(--op-fg-2)]">
-                {description}
-              </p>
-            )}
+      <div
+        className={`mx-auto w-full ${PAGE_WIDTHS[width]} ${
+          verticallyCenter ? "my-auto" : ""
+        }`}
+      >
+        {title && (
+          <header className="mb-8 flex flex-wrap items-center justify-center gap-3">
+            <h2 className="op-title">{title}</h2>
+            {headerAction}
           </header>
         )}
 

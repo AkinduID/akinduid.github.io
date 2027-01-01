@@ -11,9 +11,9 @@
  * @param {Array<string|{label: string, value: string}>} props.details - Supporting details. Strings render as-is; objects render as "label - value".
  * @returns {JSX.Element}
  */
-export default function EducationCard({ logo, institution, degree, year, details }) {
+export default function EducationCard({ logo, institution, degree, year, details, compact = false }) {
   return (
-    <article className="op-row">
+    <article className={`op-glass-card flex gap-3.5 rounded-[14px] ${compact ? "p-3.5" : "p-4 sm:p-5"}`}>
       <div className="op-logo">
         <img src={logo} alt={institution} loading="lazy" />
       </div>
@@ -27,20 +27,22 @@ export default function EducationCard({ logo, institution, degree, year, details
           <span className="op-row-meta">{year}</span>
         </div>
 
-        <ul className="op-list">
-          {details.map((detail) => (
-            <li key={typeof detail === "string" ? detail : detail.label}>
-              {typeof detail === "string" ? (
-                detail
-              ) : (
-                <>
-                  <strong className="font-semibold text-[var(--op-fg-2)]">{detail.label}</strong> -{" "}
-                  {detail.value}
-                </>
-              )}
-            </li>
-          ))}
-        </ul>
+        {!compact && (
+          <ul className="op-list">
+            {details.map((detail) => (
+              <li key={typeof detail === "string" ? detail : detail.label}>
+                {typeof detail === "string" ? (
+                  detail
+                ) : (
+                  <>
+                    <strong className="font-semibold text-[var(--op-fg-2)]">{detail.label}</strong> -{" "}
+                    {detail.value}
+                  </>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </article>
   )
