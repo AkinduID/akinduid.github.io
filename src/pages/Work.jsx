@@ -18,17 +18,14 @@ export default function Work() {
       id="work"
       title="Professional Experience"
       width="narrow"
-      headerAction={
-        <button
-          type="button"
-          onClick={() => setShowDetails(true)}
-          className="op-filter"
-        >
-          View more
-        </button>
-      }
     >
       <ExperienceSection items={experienceItems} compact />
+
+      <div className="mt-8 flex justify-center">
+        <button type="button" onClick={() => setShowDetails(true)} className="op-filter">
+          View more
+        </button>
+      </div>
 
       <SectionDetailModal
         open={showDetails}
