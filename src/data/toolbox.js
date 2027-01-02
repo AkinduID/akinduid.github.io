@@ -22,6 +22,7 @@ import colabLogo from "../assets/icons/ml/colab.png"
 import onnxLogo from "../assets/icons/ml/onnx.png"
 import yoloLogo from "../assets/icons/ml/yolo.png"
 import jupyterLogo from "../assets/icons/ml/jupyter.png"
+import fastmcpLogo from "../assets/icons/ml/fastMCP.png"
 
 import arduinoLogo from "../assets/icons/embedded/arduino.png"
 import raspberryPiLogo from "../assets/icons/embedded/Raspberry Pi.png"
@@ -288,7 +289,7 @@ export const toolboxSections = [
       {
         name: "AI Engineering & Deployment",
         items: [
-          { name: "FastMCP", icon: dockerLogo },
+          { name: "FastMCP", icon: fastmcpLogo },
         ],
       },
     ],
