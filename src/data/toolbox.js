@@ -26,7 +26,6 @@ import jupyterLogo from "../assets/icons/ml/jupyter.png"
 import arduinoLogo from "../assets/icons/embedded/arduino.png"
 import raspberryPiLogo from "../assets/icons/embedded/Raspberry Pi.png"
 import esp32Logo from "../assets/icons/embedded/esp32.png"
-import platformioLogo from "../assets/icons/embedded/platformio.svg"
 import rosLogo from "../assets/icons/embedded/ROS.png"
 import gazeboLogo from "../assets/icons/embedded/Gazebo.png"
 import noderedLogo from "../assets/icons/embedded/nodered.png"
@@ -70,137 +69,404 @@ import appleLogo from "../assets/icons/ides/Apple.png"
 import ubuntuLogo from "../assets/icons/ides/Ubuntu.png"
 */
 
+
 export const toolboxSections = [
   {
-    title: "Programming & Scripting Languages",
+    title: "Top Skills",
     items: [
-      { name: "Python", icon: pythonLogo },
-      { name: "C++", icon: cppLogo },
-      { name: "C", icon: cLogo },
-      { name: "Java", icon: javaLogo },
-      { name: "C#", icon: csharpLogo },
-      { name: "JavaScript", icon: javascriptLogo },
-      { name: "TypeScript", icon: typescriptLogo },
-      { name: "PowerShell", icon: powershellLogo },
-      { name: "Bash", icon: bashLogo },
+      {
+        name: "Computational Languages",
+        items: [
+          { name: "Python", icon: pythonLogo },
+          { name: "C++", icon: cppLogo },
+        ],
+      },
+      {
+        name: "Backend",
+        items: [
+          { name: "FastAPI", icon: fastapiLogo },
+        ],
+      },
+      {
+        name: "Embedded Systems",
+        items: [
+          { name: "Arduino", icon: arduinoLogo },
+          { name: "Raspberry Pi", icon: raspberryPiLogo },
+          { name: "ESP32", icon: esp32Logo },
+          { name: "ROS", icon: rosLogo },
+        ],
+      },
+      {
+        name: "Data Science & AI",
+        items: [
+          { name: "OpenCV", icon: opencvLogo },
+          { name: "MediaPipe", icon: mediapipeLogo },
+        ],
+      },
+      {
+        name: "DevOps",
+        items: [
+          { name: "Git", icon: gitLogo },
+          { name: "GitHub", icon: githubLogo },
+        ],
+      },
     ],
   },
 
   {
-    title: "Data Science & ML",
+    title: "Computational Languages",
     items: [
-      { name: "NumPy", icon: numpyLogo },
-      { name: "Pandas", icon: pandasLogo },
-      { name: "Matplotlib", icon: matplotlibLogo },
-      { name: "scikit-learn", icon: scikitleanLogo },
-      { name: "Jupyter", icon: jupyterLogo },
-      { name: "Google Colab", icon: colabLogo },
+      {
+        name: "Programming Languages",
+        items: [
+          { name: "Python", icon: pythonLogo },
+          { name: "C++", icon: cppLogo },
+          { name: "C", icon: cLogo },
+          { name: "Java", icon: javaLogo },
+          { name: "C#", icon: csharpLogo },
+        ],
+      },
+      {
+        name: "Scripting Languages",
+        items: [
+          { name: "JavaScript", icon: javascriptLogo },
+          { name: "TypeScript", icon: typescriptLogo },
+          { name: "PowerShell", icon: powershellLogo },
+          { name: "Bash", icon: bashLogo },
+        ],
+      },
+      {
+        name: "Digital Design & Hardware Description",
+        items: [
+          { name: "VHDL", icon: vhdlLogo },
+          { name: "Verilog", icon: verilogLogo },
+        ],
+      },
     ],
   },
 
   {
-    title: "Frontend & UI",
+    title: "Full-stack Development",
     items: [
-      { name: "HTML5", icon: htmlLogo },
-      { name: "CSS3", icon: cssLogo },
-      { name: "Streamlit", icon: streamlitLogo },
-      { name: "PyQt", icon: pyqtLogo },
-      { name: "React", icon: reactLogo },
-      { name: "Tailwind CSS", icon: tailwindLogo },
-      { name: "Vite", icon: viteLogo },
-      { name: "Redux", icon: reduxLogo },
+      {
+        name: "Web Technologies",
+        items: [
+          { name: "HTML5", icon: htmlLogo },
+          { name: "CSS3", icon: cssLogo },
+          { name: "React", icon: reactLogo },
+          { name: "Tailwind CSS", icon: tailwindLogo },
+          { name: "Vite", icon: viteLogo },
+          { name: "Redux", icon: reduxLogo },
+        ],
+      },
+      {
+        name: "Desktop & Interactive Applications",
+        items: [
+          { name: "PyQt", icon: pyqtLogo },
+          { name: "Streamlit", icon: streamlitLogo },
+        ],
+      },
+      {
+        name: "Backend Frameworks",
+        items: [
+          { name: "FastAPI", icon: fastapiLogo },
+          { name: "Ballerina", icon: ballerinaLogo },
+        ],
+      },
+      {
+        name: "API Technologies",
+        items: [
+          { name: "REST", icon: restapiLogo },
+          { name: "GraphQL", icon: graphqlLogo },
+          { name: "Postman", icon: postmanLogo },
+        ],
+      },
+      {
+        name: "Databases",
+        items: [
+          { name: "MySQL", icon: mysqlLogo },
+        ],
+      },
     ],
   },
+
+  // {
+  //   title: "Backend & Data Management",
+  //   items: [
+  //     {
+  //       name: "Backend Frameworks",
+  //       items: [
+  //         { name: "FastAPI", icon: fastapiLogo },
+  //         { name: "Ballerina", icon: ballerinaLogo },
+  //       ],
+  //     },
+  //     {
+  //       name: "API Technologies",
+  //       items: [
+  //         { name: "REST", icon: restapiLogo },
+  //         { name: "GraphQL", icon: graphqlLogo },
+  //         { name: "Postman", icon: postmanLogo },
+  //       ],
+  //     },
+  //     {
+  //       name: "Databases",
+  //       items: [
+  //         { name: "MySQL", icon: mysqlLogo },
+  //       ],
+  //     },
+  //   ],
+  // },
 
   {
     title: "Embedded Systems & Robotics",
     items: [
-      { name: "Arduino", icon: arduinoLogo },
-      { name: "Raspberry Pi", icon: raspberryPiLogo },
-      { name: "ESP32", icon: esp32Logo },
-      { name: "PlatformIO", icon: platformioLogo },
-      { name: "ROS", icon: rosLogo },
-      { name: "Gazebo", icon: gazeboLogo },
-      { name: "Node-RED", icon: noderedLogo },
-      { name: "MQTT", icon: mqttLogo },
+      {
+        name: "MCU & Single-Board Computer Platforms",
+        items: [
+          { name: "Arduino", icon: arduinoLogo },
+          { name: "ESP32", icon: esp32Logo },
+          { name: "Raspberry Pi", icon: raspberryPiLogo },
+        ],
+      },
+      {
+        name: "IoT & Communication Protocols",
+        items: [
+          { name: "MQTT", icon: mqttLogo },
+          { name: "Node-RED", icon: noderedLogo },
+        ],
+      },
+      {
+        name: "Robotics & Simulation",
+        items: [
+          { name: "ROS", icon: rosLogo },
+          { name: "Gazebo", icon: gazeboLogo },
+        ],
+      },
+      {
+        name: "FPGA & Hardware Platforms",
+        items: [
+          { name: "Vivado", icon: vivadoLogo },
+          { name: "Basys3 FPGA", icon: basys3Logo },
+          { name: "VHDL", icon: vhdlLogo },
+          { name: "Verilog", icon: verilogLogo },
+          { name: "CUDA", icon: cudaLogo },
+        ],
+      },
     ],
   },
 
   {
-    title: "Hardware Acceleration & FPGA",
+    title: "Data Science & Artificial Intelligence",
     items: [
-      { name: "Vivado", icon: vivadoLogo },
-      { name: "VHDL", icon: vhdlLogo },
-      { name: "Verilog", icon: verilogLogo },
-      { name: "CUDA", icon: cudaLogo },
-      { name: "Basys3 FPGA", icon: basys3Logo },
+      {
+        name: "Data Analysis & Visualization",
+        items: [
+          { name: "NumPy", icon: numpyLogo },
+          { name: "Pandas", icon: pandasLogo },
+          { name: "Matplotlib", icon: matplotlibLogo },
+          { name: "Jupyter", icon: jupyterLogo },
+          { name: "Google Colab", icon: colabLogo },
+        ],
+      },
+      {
+        name: "Machine Learning & Deep Learning",
+        items: [
+          { name: "scikit-learn", icon: scikitleanLogo },
+          { name: "TensorFlow", icon: tensorflowLogo },
+          { name: "PyTorch", icon: pytorchLogo },
+          { name: "ONNX", icon: onnxLogo },
+        ],
+      },
+      {
+        name: "Computer Vision",
+        items: [
+          { name: "OpenCV", icon: opencvLogo },
+          { name: "MediaPipe", icon: mediapipeLogo },
+          { name: "YOLO", icon: yoloLogo },
+        ],
+      },
+      {
+        name: "AI Engineering & Deployment",
+        items: [
+          { name: "FastMCP", icon: dockerLogo },
+        ],
+      },
     ],
   },
 
   {
-    title: "DevOps & Cloud",
+    title: "DevOps & Cloud Engineering",
     items: [
-      { name: "Git", icon: gitLogo },
-      { name: "GitHub", icon: githubLogo },
-      { name: "Docker", icon: dockerLogo },
-      { name: "GitHub Actions", icon: githubactionsLogo },
-      { name: "GitHub Pages", icon: githubLogo },
-      { name: "Linux", icon: linuxLogo },
+      {
+        name: "Version Control & Collaboration",
+        items: [
+          { name: "Git", icon: gitLogo },
+          { name: "GitHub", icon: githubLogo },
+        ],
+      },
+      {
+        name: "Containerization & Automation",
+        items: [
+          { name: "Docker", icon: dockerLogo },
+          { name: "GitHub Actions", icon: githubactionsLogo },
+        ],
+      },
+      {
+        name: "Deployment & Hosting",
+        items: [
+          { name: "GitHub Pages", icon: githubLogo },
+        ],
+      },
+      {
+        name: "Operating Systems & Environments",
+        items: [
+          { name: "Linux", icon: linuxLogo },
+        ],
+      },
     ],
   },
+];
 
-  {
-    title: "Deep Learning & Computer Vision",
-    items: [
-      { name: "OpenCV", icon: opencvLogo },
-      { name: "MediaPipe", icon: mediapipeLogo },
-      { name: "TensorFlow", icon: tensorflowLogo },
-      { name: "PyTorch", icon: pytorchLogo },
-      { name: "ONNX", icon: onnxLogo },
-      { name: "YOLO", icon: yoloLogo },
-    ],
-  },
 
-  {
-    title: "Backend, API & Database",
-    items: [
-      { name: "FastAPI", icon: fastapiLogo },
-      { name: "Ballerina", icon: ballerinaLogo },
-      { name: "REST", icon: restapiLogo },
-      { name: "GraphQL", icon: graphqlLogo },
-      { name: "MySQL", icon: mysqlLogo },
-      { name: "Postman", icon: postmanLogo },
-    ],
-  },
+// export const toolboxSections = [
+//   {
+//     title: "Programming & Scripting Languages",
+//     items: [
+//       { name: "Python", icon: pythonLogo },
+//       { name: "C++", icon: cppLogo },
+//       { name: "C", icon: cLogo },
+//       { name: "Java", icon: javaLogo },
+//       { name: "C#", icon: csharpLogo },
+//       { name: "JavaScript", icon: javascriptLogo },
+//       { name: "TypeScript", icon: typescriptLogo },
+//       { name: "PowerShell", icon: powershellLogo },
+//       { name: "Bash", icon: bashLogo },
+//     ],
+//   },
 
-  /*
-  {
-    title: "IDEs & Dev. Environments",
-    items: [
-      { name: "Visual Studio Code", icon: vscodeLogo },
-      { name: "Visual Studio", icon: visualStudioLogo },
-      { name: "CMake", icon: cmakeLogo },
-      { name: "DataGrip", icon: datagripLogo },
-      { name: "Ubuntu", icon: ubuntuLogo },
-      { name: "Windows", icon: windowsLogo },
-      { name: "macOS", icon: appleLogo },
-    ],
-  },
-  */
+//   {
+//     title: "Data Science & ML",
+//     items: [
+//       { name: "NumPy", icon: numpyLogo },
+//       { name: "Pandas", icon: pandasLogo },
+//       { name: "Matplotlib", icon: matplotlibLogo },
+//       { name: "scikit-learn", icon: scikitleanLogo },
+//       { name: "Jupyter", icon: jupyterLogo },
+//       { name: "Google Colab", icon: colabLogo },
+//     ],
+//   },
 
-]
+//   {
+//     title: "Frontend & UI",
+//     items: [
+//       { name: "HTML5", icon: htmlLogo },
+//       { name: "CSS3", icon: cssLogo },
+//       { name: "Streamlit", icon: streamlitLogo },
+//       { name: "PyQt", icon: pyqtLogo },
+//       { name: "React", icon: reactLogo },
+//       { name: "Tailwind CSS", icon: tailwindLogo },
+//       { name: "Vite", icon: viteLogo },
+//       { name: "Redux", icon: reduxLogo },
+//     ],
+//   },
 
-export const topSkills = [
-  { name: "Python", icon: pythonLogo },
-  { name: "C++", icon: cppLogo },
-  { name: "Git", icon: gitLogo },
-  { name: "GitHub", icon: githubLogo },
-  { name: "FastAPI", icon: fastapiLogo },
-  { name: "OpenCV", icon: opencvLogo },
-  { name: "MediaPipe", icon: mediapipeLogo },
-  { name: "Arduino", icon: arduinoLogo },
-  { name: "Raspberry Pi", icon: raspberryPiLogo },
-  { name: "ESP32", icon: esp32Logo },
-  { name: "ROS", icon: rosLogo },
-  // { name: "Adobe Photoshop", icon: psLogo },
-]
+//   {
+//     title: "Embedded Systems & Robotics",
+//     items: [
+//       { name: "Arduino", icon: arduinoLogo },
+//       { name: "Raspberry Pi", icon: raspberryPiLogo },
+//       { name: "ESP32", icon: esp32Logo },
+//       { name: "PlatformIO", icon: platformioLogo },
+//       { name: "ROS", icon: rosLogo },
+//       { name: "Gazebo", icon: gazeboLogo },
+//       { name: "Node-RED", icon: noderedLogo },
+//       { name: "MQTT", icon: mqttLogo },
+//     ],
+//   },
+
+//   {
+//     title: "Hardware Acceleration & FPGA",
+//     items: [
+//       { name: "Vivado", icon: vivadoLogo },
+//       { name: "VHDL", icon: vhdlLogo },
+//       { name: "Verilog", icon: verilogLogo },
+//       { name: "CUDA", icon: cudaLogo },
+//       { name: "Basys3 FPGA", icon: basys3Logo },
+//     ],
+//   },
+
+//   {
+//     title: "DevOps & Cloud",
+//     items: [
+//       { name: "Git", icon: gitLogo },
+//       { name: "GitHub", icon: githubLogo },
+//       { name: "Docker", icon: dockerLogo },
+//       { name: "GitHub Actions", icon: githubactionsLogo },
+//       { name: "GitHub Pages", icon: githubLogo },
+//       { name: "Linux", icon: linuxLogo },
+//     ],
+//   },
+
+//   {
+//     title: "Deep Learning & Computer Vision",
+//     items: [
+//       { name: "OpenCV", icon: opencvLogo },
+//       { name: "MediaPipe", icon: mediapipeLogo },
+//       { name: "TensorFlow", icon: tensorflowLogo },
+//       { name: "PyTorch", icon: pytorchLogo },
+//       { name: "ONNX", icon: onnxLogo },
+//       { name: "YOLO", icon: yoloLogo },
+//     ],
+//   },
+
+//   {
+//     title: "Backend, API & Database",
+//     items: [
+//       { name: "FastAPI", icon: fastapiLogo },
+//       { name: "Ballerina", icon: ballerinaLogo },
+//       { name: "REST", icon: restapiLogo },
+//       { name: "GraphQL", icon: graphqlLogo },
+//       { name: "MySQL", icon: mysqlLogo },
+//       { name: "Postman", icon: postmanLogo },
+//     ],
+//   },
+
+//   /*
+//   {
+//     title: "IDEs & Dev. Environments",
+//     items: [
+//       { name: "Visual Studio Code", icon: vscodeLogo },
+//       { name: "Visual Studio", icon: visualStudioLogo },
+//       { name: "CMake", icon: cmakeLogo },
+//       { name: "DataGrip", icon: datagripLogo },
+//       { name: "Ubuntu", icon: ubuntuLogo },
+//       { name: "Windows", icon: windowsLogo },
+//       { name: "macOS", icon: appleLogo },
+//     ],
+//   },
+//   */
+
+// ]
+
+// export const topSkills = [
+//   { name: "Python", icon: pythonLogo },
+//   { name: "C++", icon: cppLogo },
+//   { name: "Git", icon: gitLogo },
+//   { name: "GitHub", icon: githubLogo },
+//   { name: "FastAPI", icon: fastapiLogo },
+//   { name: "OpenCV", icon: opencvLogo },
+//   { name: "MediaPipe", icon: mediapipeLogo },
+//   { name: "Arduino", icon: arduinoLogo },
+//   { name: "Raspberry Pi", icon: raspberryPiLogo },
+//   { name: "ESP32", icon: esp32Logo },
+//   { name: "ROS", icon: rosLogo },
+//   // { name: "Adobe Photoshop", icon: psLogo },
+// ]
+
+const topSkillsSection = toolboxSections.find(
+  (section) => section.title === "Top Skills",
+)
+
+export const topSkills = topSkillsSection.items.flatMap(
+  (subcategory) => subcategory.items,
+)
